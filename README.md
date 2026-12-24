@@ -6,7 +6,7 @@ I build tools that keep layered shots in sync from Blender to compositing. I als
 
 [**Explore in Three.js ↗**](https://huantechlab.github.io/HuanTechLab/) · [ShotPilot](https://github.com/HuanTechLab/ShotPilot) · [Test record](https://github.com/HuanTechLab/ShotPilot/tree/main/integrations/blender#test-record) · [中文简介](#中文简介)
 
-[![ShotPilot SP010 timing diagram. At 60 to 24 fps, output frames 1, 2, 3, 4, 5 map to source frames 1, 3, 6, 8, 11 for all three layers.](https://raw.githubusercontent.com/HuanTechLab/HuanTechLab/main/assets/shotpilot.svg)](https://huantechlab.github.io/HuanTechLab/)
+[![ShotPilot SP010 timing diagram. At 60 to 24 fps, output frames 1, 2, 3, 4, 5 map to source frames 1, 3, 6, 8, 11 for all three layers.](https://raw.githubusercontent.com/HuanTechLab/HuanTechLab/refs/heads/main/assets/shotpilot.svg)](https://huantechlab.github.io/HuanTechLab/)
 
 ## ShotPilot · Blender pipeline
 
