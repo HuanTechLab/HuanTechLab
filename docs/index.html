@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05112f">
+<title>ShotPilot — HuanXLab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="hero" aria-label="ShotPilot interactive frame study">
+ <div class="sky"><div class="sun"></div></div>
+ <canvas aria-hidden="true"></canvas>
+ <div class="shade"></div>
+ <header><a class="brand" href="https://github.com/HuanTechLab"><svg width="33" height="30" viewBox="0 0 33 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M1 26L13 4l12 22M9 26L21 4l11 22M6 18h21"/></svg>HuanXLab</a>
+ <nav><a href="#studies">Studies</a><a href="https://github.com/HuanTechLab/ShotPilot">GitHub ↗</a></nav></header>
+ <div class="intro">
+ <div class="meta"><i></i> SP010 &nbsp; / &nbsp; TIMING STUDY</div>
+ <h1>ShotPilot</h1>
+ <p>Three layers. One clock.<br>From 60 fps to 24 fps, frame by frame.</p>
+ <a class="more" href="#mapping">How it works <span>↓</span></a>
+ </div>
+ <div class="transport">
+ <div class="readouts">
+ <button id="play" aria-label="Pause" title="Play / Pause">Ⅱ</button>
+ <div><small>OUTPUT · 24 FPS</small><b id="out">03</b> / 48</div>
+ <div><small>SOURCE · 60 FPS</small><b id="src">006</b> / 120</div>
+ <button id="speed" aria-label="Change playback speed">0.25×</button>
+ </div>
+ <input aria-label="Output frame" type="range" min="1" max="48" value="3">
+ <div class="legend"><span>00:00</span><span id="mode">DRAG TO SCRUB</span><span>02:00</span></div>
+ </div>
+</section>
+<section id="mapping">
+ <div class="meta">01 &nbsp; / &nbsp; THE FRAME MAP</div>
+ <h2>One frame for every layer.</h2>
+ <p>At 24 fps, output frame 3 starts at 2/24 seconds. Multiply by 60 and count from 1 to get source frame 6. The clouds, architecture and character all sample that same instant.</p>
+ <div class="strip" aria-label="First five output frames"></div>
+ <p>Choose a frame above to pause the landscape at its matching sample. This procedural Three.js scene illustrates the timing rule. ShotPilot itself plans frames with Python and renders layers in Blender.</p>
+ <a href="https://github.com/HuanTechLab/ShotPilot#try-the-two-second-shot">Try the two-second shot ↗</a>
+</section>
+<section id="studies">
+ <div class="meta">02 &nbsp; / &nbsp; RENDERING STUDIES</div>
+ <h2>What I’m exploring</h2>
+ <div class="columns"><article><h3>Dynamic Gaussian splats</h3><p>Compare close-up detail and frame time along one camera path as the rendering budget changes.</p></article>
+ <article><h3>Stylized light in Unreal</h3><p>Isolate outlines and MatCap shading under a moving light to see which details stay legible.</p></article></div>
+ <footer><a href="https://github.com/HuanTechLab">HuanXLab ↗</a><a href="#top">Back to top ↑</a></footer>
+</section>
+</main>
+<script type="module" src="player.js"></script>
+</body></html>
