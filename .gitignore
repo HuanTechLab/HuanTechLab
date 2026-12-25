@@ -1,0 +1,33 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and editor settings
+node_modules/
+.vscode/
+.idea/
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+.cache/
+
+# Local work and renders
+/work/
+/temp/
+/renders/
+
+# CG source projects and caches
+*.blend
+*.blend1
+*.hip
+*.hiplc
+*.exr
+*.vdb
+*.abc
