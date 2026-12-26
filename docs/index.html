@@ -7,15 +7,26 @@
 <title>ShotPilot — HuanXLab</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<style>
+#evidence{max-width:1180px;margin:auto;padding:90px var(--pad);border-bottom:1px solid #37609077}
+.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}
+.evidence-card{padding:22px 18px;border:1px solid #37609099;border-radius:12px;background:#0a1c3b;min-width:0}
+.evidence-card .number{display:block;font:600 clamp(27px,4vw,46px)/1.1 system-ui;color:var(--ice);letter-spacing:-.05em;margin:10px 0}
+.evidence-card h3{font:600 17px/1.3 system-ui;letter-spacing:0}.evidence-card p{font-size:14px;margin:10px 0 0}.evidence-card small{font-size:10px}
+.evidence-note{padding:16px 18px;border-left:3px solid var(--ice);background:#ffffff08;margin:24px 0;color:#c5d7ed}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0;color:#c0d3ed;font-size:14px}.flow span{border:1px solid #37609099;padding:8px 12px;border-radius:6px}
+#cn-evidence{scroll-margin-top:24px;margin-top:36px;padding-top:20px;border-top:1px solid #37609077}#cn-evidence h3{letter-spacing:0}
+@media(max-width:720px){#evidence{padding-block:52px}.evidence-grid{grid-template-columns:1fr}.evidence-card{padding:18px}.evidence-card .number{font-size:36px}}
+</style>
 </head>
 <body>
-<main>
+<main id="top">
 <section class="hero" aria-label="ShotPilot interactive frame study">
  <div class="sky"><div class="sun"></div></div>
  <canvas aria-hidden="true"></canvas>
  <div class="shade"></div>
  <header><a class="brand" href="https://github.com/HuanTechLab"><svg width="33" height="30" viewBox="0 0 33 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M1 26L13 4l12 22M9 26L21 4l11 22M6 18h21"/></svg>HuanXLab</a>
- <nav><a href="#studies">Studies</a><a href="https://github.com/HuanTechLab/ShotPilot">GitHub ↗</a></nav></header>
+ <nav><a href="#studies">Studies</a><a href="#evidence">Results</a></nav></header>
  <div class="intro">
  <div class="meta"><i></i> SP010 &nbsp; / &nbsp; TIMING STUDY</div>
  <h1>ShotPilot</h1>
@@ -39,10 +50,31 @@
  <p>At 24 fps, output frame 3 starts at 2/24 seconds. Multiply by 60 and count from 1 to get source frame 6. The clouds, architecture and character all sample that same instant.</p>
  <div class="strip" aria-label="First five output frames"></div>
  <p>Choose a frame above to pause the landscape at its matching sample. This procedural Three.js scene illustrates the timing rule. ShotPilot itself plans frames with Python and renders layers in Blender.</p>
- <a href="https://github.com/HuanTechLab/ShotPilot#try-the-two-second-shot">Try the two-second shot ↗</a>
+ <a href="#evidence">View test results and method ↓</a>
+</section>
+<section id="evidence" aria-labelledby="evidence-title">
+ <div class="meta">02 &nbsp; / &nbsp; VALIDATION &amp; TECHNICAL METHOD</div>
+ <h2 id="evidence-title">Make the pipeline verifiable.</h2>
+ <p>ShotPilot separates the frame plan, rendering and validation so each stage can be inspected and repeated. A shared mapping drives every layer, rather than independently rounding the frame numbers.</p>
+ <div class="flow" aria-label="Pipeline workflow"><span>Frame map</span> → <span>Blender layers</span> → <span>EXR validation</span> → <span>Review</span></div>
+ <div class="evidence-grid">
+  <article class="evidence-card"><small>DEC 22, 2026 · WINDOWS</small><span class="number">9 EXRs</span><h3>Local smoke test</h3><p>Blender 5.1.1 rendered three synthetic layers at source frames 1, 3 and 6. This checks the first three samples, not the whole sequence.</p></article>
+  <article class="evidence-card"><small>DEC 25, 2026 · LINUX CPU CI</small><span class="number">144 EXRs</span><h3>Full synthetic run</h3><p>Blender 5.1.1 in a clean container: 10 tests passed, all 48 frame mappings checked, three layers rendered and a 48-frame FFmpeg preview produced.</p></article>
+  <article class="evidence-card"><small>DEC 25, 2026 · CLOUD ENVIRONMENT</small><span class="number">6/6</span><h3>Environment smoke test</h3><p>Published Codex environment loaded; six unit tests passed and nine EXRs were verified.</p></article>
+ </div>
+ <h3>Fault checks in the later cloud CI run</h3>
+ <p>Three deliberate failures were detected: a missing image, a corrupt EXR header and a valid image substituted under the wrong frame name. The fault checks were exercised against synthetic output.</p>
+ <div class="evidence-note"><strong>Scope:</strong> the browser landscape is an illustrative procedural scene. These results establish synthetic rendering and validation, not production 4DGS integration, After Effects compositing, GPU performance or render-farm acceptance. The development source is private; this page is the public project case study.</div>
+ <p><strong>Next:</strong> inspect the first, middle and last samples from the same approved map on the real shot; then validate compositing and farm returns separately.</p>
+ <a href="#top">Return to the interactive timing study ↑</a>
+ <div id="cn-evidence" lang="zh-CN">
+  <h3>技术说明与验收摘要</h3>
+  <p>三个渲染图层共用同一张 60→24 fps 帧表，统一采样时间，分别渲染后核对输出。示例中输出帧 1、25、48 对应源帧 1、61、118。</p>
+  <p>已验证：Windows 基础试渲 9 张 EXR；Linux 云端 CPU 模拟场景测试 144 张 EXR、10 项测试、三类故障检测；Codex 发布环境 6/6 单测、9/9 EXR。三组记录相互独立。真实 4DGS 镜头、AE 合成和云渲染回片仍待验证。开发源码保持私有。</p>
+ </div>
 </section>
 <section id="studies">
- <div class="meta">02 &nbsp; / &nbsp; RENDERING STUDIES</div>
+ <div class="meta">03 &nbsp; / &nbsp; RENDERING STUDIES</div>
  <h2>What I’m exploring</h2>
  <div class="columns"><article><h3>Dynamic Gaussian splats</h3><p>Compare close-up detail and frame time along one camera path as the rendering budget changes.</p></article>
  <article><h3>Stylized light in Unreal</h3><p>Isolate outlines and MatCap shading under a moving light to see which details stay legible.</p></article></div>
